@@ -1,1 +1,0 @@
-- `scripts/verify-harness.sh`, a copy of the agent-harness verifier that no CI job, hook or documented command ran. The Harness Verification workflow runs its own inline checks.
