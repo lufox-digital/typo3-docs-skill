@@ -14,7 +14,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - References to reusable workflows, container images, Renovate presets and the GitHub API name the renamed organisation `lufox-digital`.
-- The company name in licence files, copyright and SPDX lines, package metadata and the README is now Lufox Digital GmbH (formerly Netresearch DTT GmbH), with links to <https://www.lufox.de/>. Package names and repository URLs are unchanged.
+- The company name in licence files, copyright and SPDX lines, package metadata and the README is now Lufox Digital GmbH (formerly Netresearch DTT GmbH), with links to <https://www.lufox.de/>. Package names are unchanged, and repository URLs name the renamed organisation `lufox-digital`.
 
 ### Removed
 
