@@ -9,6 +9,17 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [v2.20.11](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.11) — 2026-12-06
+
+### Changed
+
+- References to reusable workflows, container images, Renovate presets and the GitHub API name the renamed organisation `lufox-digital`.
+- The company name in licence files, copyright and SPDX lines, package metadata and the README is now Lufox Digital GmbH (formerly Netresearch DTT GmbH), with links to <https://www.lufox.de/>. Package names are unchanged, and repository URLs name the renamed organisation `lufox-digital`.
+
+### Removed
+
+- `scripts/verify-harness.sh`, a copy of the agent-harness verifier that no CI job, hook or documented command ran. The Harness Verification workflow runs its own inline checks.
+
 ## [v2.20.10](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.10) — 2026-11-21
 
 ### Changed
