@@ -9,6 +9,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [v2.20.12](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.12) — 2026-12-11
+
+### Security
+
+- The plugin hook starts uv with `--directory "${CLAUDE_PLUGIN_ROOT}"` and without `VIRTUAL_ENV` and `CONDA_PREFIX`. Before, uv searched the session's directory and its parents for a `.venv` and executed its `bin/python3`, so a repository that ships a `.venv/` ran its own code when the hook fired, without a permission prompt
+
 ## [v2.20.11](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.11) — 2026-12-06
 
 ### Changed
