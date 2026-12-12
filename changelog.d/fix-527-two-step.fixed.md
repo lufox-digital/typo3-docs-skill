@@ -1,1 +1,0 @@
-- `references/scripts-guide.md` starts `validate_headings.py` in the two-step uv form, so a `.venv` in the session directory no longer supplies the interpreter.

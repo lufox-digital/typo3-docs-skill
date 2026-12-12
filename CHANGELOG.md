@@ -9,6 +9,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [v2.20.13](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.13) — 2026-12-12
+
+### Fixed
+
+- `references/scripts-guide.md` starts `validate_headings.py` in the two-step uv form, so a `.venv` in the session directory no longer supplies the interpreter.
+
 ## [v2.20.12](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.12) — 2026-12-11
 
 ### Security
