@@ -28,7 +28,6 @@
 ├── hooks/                               # Claude Code plugin hook (runs scripts/validate_rst.py)
 ├── tests/                               # Behavioural tests for the scripts (tests.yml)
 ├── .github/workflows/                   # CI workflows
-├── Build/                               # Build tooling
 ├── docs/                                # Architecture, security assurance case, plans
 │   ├── ARCHITECTURE.md
 │   ├── SECURITY-ASSURANCE.md

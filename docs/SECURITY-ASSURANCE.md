@@ -14,7 +14,7 @@ This document states what a user can expect from this repository in terms of sec
 | Scripts | `skills/typo3-docs/scripts/*.sh`, `skills/typo3-docs/scripts/validate_headings.py` | On the user's machine, in the extension directory the user runs them from. |
 | Checkpoints | `skills/typo3-docs/checkpoints.yaml` | Only when an assessment tool runs them in a user's project. |
 | Plugin hook | `hooks/hooks.json`, `scripts/validate_rst.py` | In a Claude Code session that has the plugin installed, before every `Write` and `Edit`. |
-| Repository checks | `Build/Scripts/check-plugin-version.sh`, `Build/hooks/pre-push`, `tests/*` | In this repository's CI and on contributors' machines. |
+| Repository checks | `.pre-commit-config.yaml`, `tests/*` | In this repository's CI and on contributors' machines (`.envrc` installs the pre-commit hooks). |
 
 The repository ships no server component, no container image and no code that runs inside a TYPO3 installation. It stores nothing and handles no accounts. It holds no credentials; `extract-repo-metadata.sh` uses whatever `gh` or `glab` login the user already has.
 
@@ -35,7 +35,7 @@ The repository ships no server component, no container image and no code that ru
 - **GitHub and GitLab.** `extract-repo-metadata.sh` derives the repository from `git remote -v` and asks the GitHub or GitLab API about it with the user's CLI login.
 - **docs.typo3.org.** `references/intercept-deployment.md` shows how to set up and redeliver the `docs-hook.typo3.org` webhook with `gh api`. Those commands run only when the agent or the user runs them, with the user's GitHub credentials.
 - **Assessment tools.** `checkpoints.yaml` commands run in the assessed project with the privileges of whoever starts the tool; its header lists the runner's restrictions every command obeys.
-- **Contributors.** Changes reach `main` through pull requests, checked by the workflows in `.github/workflows/`. `.envrc` (direnv) sets `core.hooksPath` to `Build/hooks`, so a contributor who allows it runs the `pre-push` hook.
+- **Contributors.** Changes reach `main` through pull requests, checked by the workflows in `.github/workflows/`. `.envrc` (direnv) installs the hooks of `.pre-commit-config.yaml`, so a contributor who allows it runs them on each commit.
 - **CI.** Workflows run on GitHub-hosted runners with `permissions: {}` at the top level and grant each job only the scopes its reusable workflow needs. The `pull_request_target` workflows (`auto-merge-deps.yml`, `labeler.yml`, `pr-quality.yml`) call reusables that merge, label, or approve pull requests from collaborators with write access, and do not check out pull request code; `auto-merge-deps.yml` passes two named secrets instead of `secrets: inherit`.
 
 ## Threats and countermeasures
@@ -50,7 +50,7 @@ The repository ships no server component, no container image and no code that ru
 | A malformed or foreign hook payload breaks the agent's write | `validate_rst.py` exits 0 on unreadable, invalid or unexpected input and never blocks; its warnings reach the agent as `hookSpecificOutput.additionalContext` JSON | `scripts/validate_rst.py`; `tests/validate_rst_hook.py` |
 | A check reports a partial result as the outcome | Counters use `X=$((X + 1))`, which cannot end a `set -e` script; each check script has tests for the case that must fire and the case that must stay silent | `skills/typo3-docs/scripts/`; `tests/checkpoint-scripts.sh`, `tests/check-changelog-version-coverage.sh`, `tests/check-version-match.sh`, `tests/validation-scripts.sh` |
 | A checkpoint modifies the assessed project | The checkpoint commands read files and exit with a status; none writes a file or calls the network | `checkpoints.yaml` |
-| A release is tagged with a version that disagrees with `plugin.json` | The pre-push hook runs `check-plugin-version.sh`, which fails when a semver tag at `HEAD` differs from `.claude-plugin/plugin.json` | `Build/hooks/pre-push`, `Build/Scripts/check-plugin-version.sh`; `tests/check-plugin-version.sh` |
+| A release is tagged with a version that disagrees with `plugin.json` | The release workflow stops before it builds or publishes anything when the tag differs from the version in `.claude-plugin/plugin.json` | `.github/workflows/release.yml` (the skill-repo-skill reusable it calls) |
 | A released archive is tampered with, or released from an unsigned tag | The release workflow verifies that the tag is signed and publishes a Cosign-signed `SHA256SUMS.txt` and build-provenance attestations for the archives | `.github/workflows/release.yml` (calls the skill-repo-skill release reusable) |
 | A secret is committed | Betterleaks scans every push to `main` and every pull request to `main` and fails when it finds one; GitHub secret scanning with push protection is enabled for the repository (repository settings) | `.github/workflows/security.yml` |
 | A vulnerable or malicious dependency is added | Dependency review fails a pull request to `main` on vulnerabilities of severity high or above; Composer Audit checks the Composer dependencies against known advisories; Renovate proposes updates | `.github/workflows/security.yml`, `renovate.json` |

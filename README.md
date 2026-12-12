@@ -358,7 +358,6 @@ bash tests/validation-scripts.sh                  # validate_docs.sh, validate_h
 bash tests/extract-scripts.sh                     # extract-*.sh, extraction-dir.sh, json-string.sh
 bash tests/analyze-docs.sh                        # analyze-docs.sh
 bash tests/add-agents-md.sh                       # add-agents-md.sh
-bash tests/check-plugin-version.sh                # Build/Scripts/check-plugin-version.sh and Build/hooks/pre-push
 uv run --python 3.11 python tests/validate_rst_hook.py  # scripts/validate_rst.py, the plugin hook
 ```
 
