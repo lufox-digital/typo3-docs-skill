@@ -70,7 +70,7 @@ scripts/add-agents-md.sh   # asks before it overwrites an existing Documentation
 scripts/validate_docs.sh /path/to/extension
 
 # Heading-hierarchy validation used by validate_docs.sh, one file at a time
-scripts/validate_headings.py Documentation/Index.rst
+PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_SKILL_DIR}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" scripts/validate_headings.py Documentation/Index.rst
 
 # Render with the official container (output: Documentation-GENERATED-temp/)
 scripts/render_docs.sh /path/to/extension
