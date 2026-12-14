@@ -1,13 +1,16 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Lufox Digital GmbH
+name: Skill Tests
 
-name: Tests
+# Runs the repository's own tests through the skill-repo-skill reusable: shell
+# tests (tests/**/*.sh, skills/*/scripts/tests/**/*.sh), Python test scripts
+# (tests/**/*.py, skills/*/scripts/tests/**/*.py) and PHP entrypoints
+# (tests/**/*.php). `require_tests: true` fails a repo that ships scripts and
+# runs no test file. A repo whose tests need other globs, another runner or no
+# such gate declares this file in .github/template.yaml's intentional-drift.
 
-# Thin caller for the skill-repo-skill reusable, adopted so the checkpoint
-# scripts under skills/typo3-docs/scripts/ have something that runs their tests.
-# Before this, tests/ did not exist here and no job executed one — a script
-# shipped to every consumer repository with nothing exercising it.
-
+# `merge_group`: `tests / Skill Tests` is a required context in repos that
+# use a merge queue, so it has to report on the gh-readonly-queue ref too.
 on:
   push:
     branches: [main]
@@ -22,6 +25,4 @@ jobs:
     permissions:
       contents: read
     with:
-      # Fail, not warn, when the scripts under skills/*/scripts/ ship
-      # without any test file being run.
       require_tests: true
