@@ -64,6 +64,8 @@ deliveries](https://docs.typo3.org/m/typo3/docs-how-to-document/main/en-us/Howto
 That page also carries the point that costs the most time: a branch push and a
 tag push are separate deliveries, so a missing version on docs.typo3.org is a
 question about the **tag** delivery.
+A `422` has several meanings, and only the response body tells them apart; see
+*Push Webhook Returns HTTP 422* under Troubleshooting.
 
 **GitLab:**
 1. Go to **Settings** → **Webhooks**
@@ -256,6 +258,97 @@ gh run rerun <releaseRunId> --failed
 
 Main-branch pushes rendering fine while only the version tag 500s is the signature
 of this outage — it is not a fault in your `guides.xml`, tag, or release workflow.
+
+### Push Webhook Returns HTTP 422 "Package already registered for different repository" `[regression]`
+
+After a GitHub organisation rename, a push to the default branch or of a version
+tag gets this answer from `https://docs-hook.typo3.org`, and no render run is
+created:
+
+```text
+Package already registered for different repository. See https://intercept.typo3.com for more information.
+```
+
+docs.typo3.org then keeps serving the version rendered before the rename.
+Observed from 2026-12-16 on: the webhooks of 12 extension repositories of one
+organisation all got this answer, and their manuals stayed on old versions.
+
+Intercept stores the repository URL with every rendered version of a package and
+declines a push whose URL differs from a stored one
+([`assertBuildWasTriggeredByRepositoryOwner`](https://github.com/TYPO3GmbH/site-intercept/blob/d45541bb/src/Service/DocumentationBuildInformationService.php#L173)).
+Any change of the URL has this effect, so a transferred or renamed repository is
+affected too (read from the source, not observed).
+
+Read the body, not just the status code. Other answers include:
+
+| Status | Body | Action |
+|--------|------|--------|
+| 422 | `Branch or tag name ignored for documentation rendering.` | None for a feature or merge-queue branch. For an extension only `main`, `master`, `latest`, `documentation-draft` and tags of the form `X.Y.Z` or `vX.Y.Z` are rendered, so another default branch or a tag such as `1.2.0-rc1` is never rendered |
+| 422 | `Invalid composer.json.`, `A mandatory value is missing in the composer.json.`, `Dependencies are not fulfilled.` | Rendering is blocked: fix `composer.json` |
+| 422 | `composer.json's host domain … is unknown to the system and needs approval` | Ask the Documentation Team to approve the domain of a self-hosted Git server |
+| 404 | `The branch in this push event has been deleted.` | None |
+
+**Diagnose** — read the response body of a push to the default branch or of a
+version tag:
+
+```bash
+REPO=owner/repo
+HOOK=$(gh api "repos/$REPO/hooks" \
+  --jq '.[] | select(.config.url | contains("docs-hook")) | .id')
+
+# List deliveries (parse the 19-digit ids with Python, see the note above)
+gh api "repos/$REPO/hooks/$HOOK/deliveries?per_page=100" --paginate --slurp \
+  | python3 -c 'import json,sys
+for page in json.load(sys.stdin):
+    for d in page:
+        print(d["id"], d["status_code"], d.get("event"), d["delivered_at"])'
+
+# Read the pushed ref and the response body of one delivery; repeat with
+# another id until the ref is the default branch or a version tag
+DID=<deliveryId>
+gh api "repos/$REPO/hooks/$HOOK/deliveries/$DID" \
+  --jq '.request.payload.ref, .response.payload'
+```
+
+GitHub keeps webhook deliveries only for a limited time, so an empty list proves
+nothing about earlier pushes. Push again (or wait for the next push) to get a
+delivery you can read.
+
+**Fix** — the extension owner cannot change the registered repository URL.
+Ask the TYPO3 Documentation Team in
+[#typo3-documentation](https://typo3.slack.com/archives/C028JEPJL) (the channel
+the [webhook how-to](https://docs.typo3.org/m/typo3/docs-how-to-document/main/en-us/Howto/WritingDocForExtension/Webhook.html)
+names for approval questions) to do it. List every affected composer package
+name (`vendor/package`) with its old and new repository URL in one message.
+How the team does it is not documented: the Intercept admin interface can delete
+and approve a registered version, and no function there that changes its URL was
+found (site-intercept d45541bb, 2026-12-23). Deleting a version starts a job that
+deletes its rendered manual, so ask how the published versions stay online.
+
+After their change, redeliver these pushes, with `DID` set to the id of the
+delivery:
+
+- **Default branch:** the newest push whose commits change a file under
+  `Documentation/`, `README.md` or `README.rst`. Intercept answers `204` to a push
+  without such a change and renders nothing. List the files with
+  `--jq '.request.payload.commits[] | .added[], .modified[], .removed[]'` in the
+  command above. When the list of deliveries has no such push, push a commit that
+  changes one of these files.
+- **Version tags:** docs.typo3.org shows a version of an extension as
+  `major.minor`, so redeliver only the highest patch tag of each
+  `major.minor` whose tag push got this 422; an older patch tag would overwrite
+  it. When the list has no such
+  delivery, ask the Documentation Team to render the tag. Do not re-tag a
+  published version.
+
+Redeliver with:
+
+```bash
+gh api -X POST "repos/$REPO/hooks/$HOOK/deliveries/$DID/attempts"
+```
+
+Then check that docs.typo3.org shows the new version; a `204` alone does not
+prove that a render started.
 
 ## Best Practices
 
