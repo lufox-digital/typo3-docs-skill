@@ -9,6 +9,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [v2.20.14](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.14) — 2026-12-18
+
+### Fixed
+
+- For contributors: `.envrc` removes a `core.hooksPath` of `Build/hooks` only when `pre-commit` is available, so a clone without `pre-commit` keeps its old hooks; a failed `pre-commit install` now prints its message instead of passing silently.
+
 ## [v2.20.13](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.13) — 2026-12-12
 
 ### Fixed
