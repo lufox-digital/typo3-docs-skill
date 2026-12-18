@@ -64,6 +64,8 @@ deliveries](https://docs.typo3.org/m/typo3/docs-how-to-document/main/en-us/Howto
 That page also carries the point that costs the most time: a branch push and a
 tag push are separate deliveries, so a missing version on docs.typo3.org is a
 question about the **tag** delivery.
+A `422` has several meanings and only one of them blocks rendering; see
+*Push Webhook Returns HTTP 422* under Troubleshooting.
 
 **GitLab:**
 1. Go to **Settings** → **Webhooks**
@@ -256,6 +258,67 @@ gh run rerun <releaseRunId> --failed
 
 Main-branch pushes rendering fine while only the version tag 500s is the signature
 of this outage — it is not a fault in your `guides.xml`, tag, or release workflow.
+
+### Push Webhook Returns HTTP 422 "Package already registered for different repository" `[regression]`
+
+After a GitHub organisation rename, every push delivery to
+`https://docs-hook.typo3.org` comes back with **HTTP 422** and this body, and no
+render run is created:
+
+```text
+Package already registered for different repository. See https://intercept.typo3.com for more information.
+```
+
+docs.typo3.org then keeps serving the version rendered before the rename.
+Observed on 2026-12-16: the push webhooks of 12 extension repositories of one
+organisation all got this answer, and their manuals stayed on old versions.
+Intercept keeps the repository URL each package was first registered with, and
+the renamed URL no longer matches it. Transferring a repository to another owner
+changes the URL the same way, so it should produce the same answer (inference,
+not observed).
+
+Two other 422 bodies are harmless and need no action: *"Branch or tag name
+ignored for documentation rendering"* and *"The branch in this push event has
+been deleted"*. Only the *"different repository"* body blocks rendering, so read
+the body, not just the status code.
+
+**Diagnose** — read the response body of a push delivery:
+
+```bash
+REPO=owner/repo
+HOOK=$(gh api "repos/$REPO/hooks" \
+  --jq '.[] | select(.config.url | contains("docs-hook")) | .id')
+
+# List deliveries (parse the 19-digit ids with Python, see the note above)
+gh api "repos/$REPO/hooks/$HOOK/deliveries?per_page=100" \
+  | python3 -c 'import json,sys
+for d in json.load(sys.stdin):
+    print(d["id"], d["status_code"], d.get("event"), d["delivered_at"])'
+
+# Read the response body of one delivery
+DID=<deliveryId>
+gh api "repos/$REPO/hooks/$HOOK/deliveries/$DID" --jq .response.payload
+```
+
+GitHub keeps webhook deliveries only for a limited time, so an empty list proves
+nothing about earlier pushes. Push again (or wait for the next push) to get a
+delivery you can read.
+
+**Fix** — the extension owner cannot change the registered repository URL.
+Ask the TYPO3 Documentation Team in
+[#typo3-documentation](https://typo3.slack.com/archives/C028JEPJL) (the channel
+the [webhook how-to](https://docs.typo3.org/m/typo3/docs-how-to-document/main/en-us/Howto/WritingDocForExtension/Webhook.html)
+names for approval questions) to change it. List every affected composer package
+name (`vendor/package`) with its old and new repository URL in one message.
+**ASSUMPTION:** the team can change the registration in place; this has not
+been confirmed.
+
+After their change, redeliver the last push of each repository (or push to
+the default branch), then check that docs.typo3.org shows the new version:
+
+```bash
+gh api -X POST "repos/$REPO/hooks/$HOOK/deliveries/$DID/attempts"
+```
 
 ## Best Practices
 
