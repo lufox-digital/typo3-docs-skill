@@ -330,16 +330,17 @@ delivery:
 
 - **Default branch:** the newest push whose commits change a file under
   `Documentation/`, `README.md` or `README.rst`. Intercept answers `204` to a push
-  without such a change and renders nothing. List the files with
-  `--jq '.request.payload.commits[] | .added[], .modified[], .removed[]'` in the
-  command above. When the list of deliveries has no such push, push a commit that
-  changes one of these files.
+  without such a change and renders nothing. The delivery has to carry the new
+  repository URL; one from before the rename is declined again. Read both with
+  `--jq '.request.payload | .repository.clone_url, (.commits[] | .added[], .modified[], .removed[])'`
+  in the command above. When the list of deliveries has no such push, push a
+  commit that changes one of these files.
 - **Version tags:** docs.typo3.org shows a version of an extension as
-  `major.minor`, so redeliver only the highest patch tag of each
-  `major.minor` whose tag push got this 422; an older patch tag would overwrite
-  it. When the list has no such
-  delivery, ask the Documentation Team to render the tag. Do not re-tag a
-  published version.
+  `major.minor`, and the last rendered patch tag wins. For each `major.minor`,
+  take the highest existing tag. If the published manual is missing, or the "Last
+  rendered" date in its footer is older than the push of that tag, redeliver the
+  push of that tag, never the push of a lower one. When the list has no such delivery with the new repository URL, ask the
+  Documentation Team to render the tag. Do not re-tag a published version.
 
 Redeliver with:
 
