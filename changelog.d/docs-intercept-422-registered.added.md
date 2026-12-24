@@ -1,1 +1,0 @@
-- `intercept-deployment.md`: the docs-hook answer HTTP 422 "Package already registered for different repository" after a GitHub organisation rename, how to read the delivery body, what the other 422 and 404 answers mean, and whom to ask to change the registration.
