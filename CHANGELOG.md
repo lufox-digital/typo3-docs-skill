@@ -9,6 +9,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [v2.20.15](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.15) — 2026-12-24
+
+### Added
+
+- `intercept-deployment.md`: the docs-hook answer HTTP 422 "Package already registered for different repository" after a GitHub organisation rename, how to read the delivery body, what the other 422 and 404 answers mean, and whom to ask to change the registration.
+
 ## [v2.20.14](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.14) — 2026-12-18
 
 ### Fixed
