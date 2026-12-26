@@ -866,10 +866,11 @@ The review of the pull request found four more wrong statements
 When you write or rewrite pages of a manual, have them checked by a reviewer
 who did not write them, for example a subagent:
 
-1. Run `composer install`. Give the reviewer the list of pages, the commit, the
-   path of the extension source, and the paths of the dependencies that the pages
-   describe in the vendor directory (often `.Build/vendor`), with the versions
-   from `composer show`.
+1. Run `composer install`; this needs Composer and the `composer.json` of the
+   extension. Give the reviewer the list of pages, the commit, the path of the
+   extension source, and the paths of the dependencies that the pages describe in
+   the vendor directory (often `.Build/vendor`), with the versions from
+   `composer show`.
 2. The reviewer takes each statement about behaviour: a default value, a limit,
    which of two settings wins, who sees a button, what is sent, what an error
    returns. For each one, the reviewer names the file and line that proves it.
