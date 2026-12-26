@@ -92,8 +92,10 @@ they help (backend modules, config, workflows).
 ## Code Example Validation
 
 Cross-reference examples against source: grep method names in
-`Classes/`, compare CLI arguments with `configure()`.
-See `references/extraction-patterns.md`.
+`Classes/`, compare CLI arguments with `configure()`. After writing or
+rewriting pages, have each statement about behaviour checked against the code
+by a reviewer who did not write it. Both procedures:
+`references/extraction-patterns.md`.
 
 ## Pre-Commit Checklist
 

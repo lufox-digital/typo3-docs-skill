@@ -310,9 +310,10 @@ gh api "repos/$REPO/hooks/$HOOK/deliveries/$DID" \
   --jq '.request.payload.ref, .response.payload'
 ```
 
-GitHub keeps webhook deliveries only for a limited time, so an empty list proves
-nothing about earlier pushes. Push again (or wait for the next push) to get a
-delivery you can read.
+GitHub lists and redelivers only the deliveries of the past 3 days
+([documentation](https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks)),
+so an empty list proves nothing about earlier pushes. Push again (or wait for the
+next push) to get a delivery you can read.
 
 **Fix** — the extension owner cannot change the registered repository URL.
 Ask the TYPO3 Documentation Team in
@@ -326,7 +327,8 @@ found (site-intercept d45541bb, 2026-12-23). Deleting a version starts a job tha
 deletes its rendered manual, so ask how the published versions stay online.
 
 After their change, redeliver these pushes, with `DID` set to the id of the
-delivery:
+delivery. A push older than 3 days has no delivery any more; the last sentences
+of each item say what to do then:
 
 - **Default branch:** the newest push whose commits change a file under
   `Documentation/`, `README.md` or `README.rst`. Intercept answers `204` to a push

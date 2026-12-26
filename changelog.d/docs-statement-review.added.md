@@ -1,0 +1,2 @@
+- `extraction-patterns.md`: a procedure that checks each statement about behaviour against the code, with the search for cases that a page leaves out. `SKILL.md` names it next to the check of code examples.
+- `intercept-deployment.md`: GitHub lists and redelivers only the webhook deliveries of the past 3 days.
