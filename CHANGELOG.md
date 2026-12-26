@@ -9,6 +9,13 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [v2.20.16](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.16) — 2026-12-26
+
+### Added
+
+- `extraction-patterns.md`: a procedure that checks each statement about behaviour against the code, with the search for cases that a page leaves out. `SKILL.md` names it next to the check of code examples.
+- `intercept-deployment.md`: GitHub lists and redelivers only the webhook deliveries of the past 3 days.
+
 ## [v2.20.15](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.15) — 2026-12-24
 
 ### Added
