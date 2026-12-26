@@ -854,6 +854,44 @@ grep -rn 'function get\|function set\|function is\|function has' Classes/Domain/
 
 **Rule:** If a method name from the documentation does not appear in `Classes/`, the code example is wrong and must be corrected before publishing.
 
+## Statements About Behaviour Against the Code `[regression]`
+
+A render without a warning and a mention of every setting do not show that a
+sentence is true. For the manual of `t3_cowriter` 3.28.13, reviewers read each
+statement against the code and reported 37, 12 and 3 findings in three rounds.
+The review of the pull request found four more wrong statements
+([t3x-cowriter#339](https://github.com/lufox-digital/t3x-cowriter/pull/339),
+2026-12-26), while the checks in CI were green.
+
+When you write or rewrite pages of a manual, have them checked by a reviewer
+who did not write them, for example a subagent:
+
+1. Run `composer install`; this needs Composer and the `composer.json` of the
+   extension. Give the reviewer the list of pages, the commit, the path of the
+   extension source, and the paths of the dependencies that the pages describe in
+   the vendor directory (often `.Build/vendor`), with the versions from
+   `composer show`.
+2. The reviewer takes each statement about behaviour: a default value, a limit,
+   which of two settings wins, who sees a button, what is sent, what an error
+   returns. For each one, the reviewer names the file and line that proves it.
+   A statement without such a line is a finding.
+3. For each rule on a page, the reviewer looks in the code for the case in which
+   the rule does not hold, and reports a case that the page leaves out. Three of
+   the four late findings above were such cases: an error answer in JSON on a
+   route described as an event stream, a size limit that a described procedure
+   exceeds, and a choice in a dialog that wins over the site configuration.
+4. Decide for each finding whether the page or the code is wrong. If the page is
+   wrong, correct it. If the code is wrong, report the defect to the maintainer.
+   Until it is fixed, the page describes what the code does now as a known
+   problem, with a link to the report, or it leaves the statement out. Report a
+   security defect only through the private channel in `SECURITY.md`, and leave
+   the statement out of the page until the fix is released.
+5. Repeat steps 2 to 4 for the changed pages until a round has no new finding. A
+   defect that is already reported is no new finding.
+
+The code does not show what the reader sees. Check names of buttons, the order
+of fields and the state after the installation on a running instance.
+
 ## Best Practices
 
 **DO:**
