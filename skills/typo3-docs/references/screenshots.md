@@ -75,6 +75,27 @@ lower content is missing. Upstream states the behaviour; the height check is
 what tells you it happened to *this* screenshot, and it is the reason the
 mistake was ever noticed.
 
+### Replacing a Picture `[NR policy]`
+
+A picture can have a script that draws it and a text that describes it. Before you
+replace or rename one, search the whole repository for its file name:
+
+```bash
+git grep -n -F 'FileAttachmentBadge' -- ':/' ':(top,exclude)CHANGELOG.md'
+```
+
+`:/` searches from the root, whatever folder you are in. Search without the extension,
+because a script can build the name from parts. Check every hit, and change in the same
+commit what no longer fits the new picture (for a new name: every hit): the script that
+draws the file (for example `Build/scripts/take-screenshots.ts`), a list of pictures such
+as `Documentation/Images/SCREENSHOTS.md`, and each `figure` with its `:alt:` text and
+caption. If you replace only the file, the next run of the script brings the old
+picture back.
+
+Let such a script drive the real interface, and let it stop with an error when the
+subject of the picture is not visible. A script that writes its own HTML into the page
+keeps showing the interface of the day it was written.
+
 ### File Location `[NR policy]`
 
 Store images under `Documentation/Images/`, organized by section
