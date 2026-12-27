@@ -81,11 +81,13 @@ A picture can have a script that draws it and a text that describes it. Before y
 replace or rename one, search the whole repository for its file name:
 
 ```bash
-git grep -n -F 'FileAttachmentBadge' -- ':/' ':(top,exclude)CHANGELOG.md'
+git grep --untracked -n -F 'FileAttachmentBadge' -- ':/' ':(top,exclude)CHANGELOG.md'
 ```
 
-`:/` searches from the root, whatever folder you are in. Search without the extension,
-because a script can build the name from parts. Check every hit, and change in the same
+`:/` searches from the root, whatever folder you are in, and `--untracked` includes files
+that are not in Git yet. Search without the extension, because a script can add it to the
+name. If no script is among the hits, open the scripts that take the screenshots: one of
+them can build the name from smaller parts. Check every hit, and change in the same
 commit what no longer fits the new picture. For a new name, change each hit that means
 this picture, and leave a longer name such as `FileAttachmentBadgeLarge` as it is. Look
 at the script that draws the file (for example `Build/scripts/take-screenshots.ts`), at a
