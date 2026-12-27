@@ -1,0 +1,1 @@
+- The screenshots reference says how to replace a picture: search the repository for its file name, and change the script that draws it, the list of pictures and the alternative text in the same commit.
