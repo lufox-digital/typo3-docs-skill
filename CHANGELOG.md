@@ -9,44 +9,44 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [v2.20.17](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.17) — 2026-12-28
+## [v2.20.17](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.17) — 2026-12-28
 
 ### Added
 
 - The screenshots reference says how to replace a picture: search the repository for its file name, and change the script that draws it, the list of pictures and the alternative text in the same commit.
 
-## [v2.20.16](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.16) — 2026-12-26
+## [v2.20.16](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.16) — 2026-12-26
 
 ### Added
 
 - `extraction-patterns.md`: a procedure that checks each statement about behaviour against the code, with the search for cases that a page leaves out. `SKILL.md` names it next to the check of code examples.
 - `intercept-deployment.md`: GitHub lists and redelivers only the webhook deliveries of the past 3 days.
 
-## [v2.20.15](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.15) — 2026-12-24
+## [v2.20.15](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.15) — 2026-12-24
 
 ### Added
 
 - `intercept-deployment.md`: the docs-hook answer HTTP 422 "Package already registered for different repository" after a GitHub organisation rename, how to read the delivery body, what the other 422 and 404 answers mean, and whom to ask to change the registration.
 
-## [v2.20.14](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.14) — 2026-12-18
+## [v2.20.14](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.14) — 2026-12-18
 
 ### Fixed
 
 - For contributors: `.envrc` removes a `core.hooksPath` of `Build/hooks` only when `pre-commit` is available, so a clone without `pre-commit` keeps its old hooks; a failed `pre-commit install` now prints its message instead of passing silently.
 
-## [v2.20.13](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.13) — 2026-12-12
+## [v2.20.13](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.13) — 2026-12-12
 
 ### Fixed
 
 - `references/scripts-guide.md` starts `validate_headings.py` in the two-step uv form, so a `.venv` in the session directory no longer supplies the interpreter.
 
-## [v2.20.12](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.12) — 2026-12-11
+## [v2.20.12](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.12) — 2026-12-11
 
 ### Security
 
 - The plugin hook starts uv with `--directory "${CLAUDE_PLUGIN_ROOT}"` and without `VIRTUAL_ENV` and `CONDA_PREFIX`. Before, uv searched the session's directory and its parents for a `.venv` and executed its `bin/python3`, so a repository that ships a `.venv/` ran its own code when the hook fired, without a permission prompt
 
-## [v2.20.11](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.11) — 2026-12-06
+## [v2.20.11](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.11) — 2026-12-06
 
 ### Changed
 
@@ -57,13 +57,13 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - `scripts/verify-harness.sh`, a copy of the agent-harness verifier that no CI job, hook or documented command ran. The Harness Verification workflow runs its own inline checks.
 
-## [v2.20.10](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.10) — 2026-11-21
+## [v2.20.10](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.10) — 2026-11-21
 
 ### Changed
 
 - `references/rendering.md` gains the section *Translations (`Localization.*`) Render on Their Own*: each translation renders in its own sub-process that reads only its own `guides.xml`. It records what render-guides#1608 changed (the exit code decides instead of stderr output, the main fail level is passed to each translation, no 60-second limit) and how to find the translation behind a docs.typo3.org deploy that fails although every file was rendered (#193)
 
-## [v2.20.9](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.9) — 2026-11-08
+## [v2.20.9](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.9) — 2026-11-08
 
 ### Changed
 
@@ -71,7 +71,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - `references/screenshots.md` names `npm run build` / `npm run build:css` for the theme package instead of `npx grunt sass`; the package no longer has grunt (#184)
 - `references/render-guides-development.md` gains the sections *Updating Composer dependencies* (full versus targeted update, `--lock`, fixture churn from a `phpdocumentor/guides` bump, the `composer.lock` rebase conflict, per-package `ext-*` declarations) and *Contributing to TYPO3-Documentation repositories* (commit format with `Assisted-by` and `Signed-off-by`, no other agent trailers, ADRs in `TYPO3-Documentation/.github`); the `SKILL.md` description of the reference names them (#184)
 
-## [v2.20.8](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.8) — 2026-11-04
+## [v2.20.8](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.8) — 2026-11-04
 
 ### Changed
 
@@ -79,7 +79,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - `validate_rst.py` and `validate_headings.py` carry a PEP 723 block (`requires-python = ">=3.11"`, no dependencies) and the shebang `#!/usr/bin/env -S uv run --script`; `validate_docs.sh` runs the heading check through `uv run`. The `compatibility` field of `SKILL.md` names uv and the Python 3.11 floor (#178)
 - `validate_docs.sh` exits 3 with a message on stderr when uv is not on `PATH` or cannot provide Python 3.11 or later, instead of ending without a message; its header and `docs/SECURITY-ASSURANCE.md` document the exit codes 0, 1 and 3, the README the exit code 3 (#178)
 
-## [v2.20.7](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.7) — 2026-10-23
+## [v2.20.7](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.7) — 2026-10-23
 
 ### Fixed
 
@@ -102,7 +102,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - Repository only, nothing under `skills/typo3-docs/` changes behaviour: behavioural tests for every shipped script and the plugin hook, SPDX notices on authored files, a security assurance case in `docs/SECURITY-ASSURANCE.md`, README sections on dependencies and governance, and a README that describes CodeQL as the `codeql` job of `security.yml` (#162, #173)
 
-## [v2.20.6](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.6) — 2026-09-27
+## [v2.20.6](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.6) — 2026-09-27
 
 ### Added
 
@@ -110,14 +110,14 @@ This project follows [Semantic Versioning](https://semver.org/).
 - `references/rst-syntax.md` forbids text roles such as `:rst:`, `:php:` or `:typoscript:` in a headline and asks for plain inline code instead, following a TYPO3 documentation team review comment
 - `references/rendering.md` states that `--minimal-test` writes only `Documentation-GENERATED-temp/singlehtml/Index.html`; per-page HTML files do not exist in that mode, so rendered HTML of such a run is checked in `singlehtml/Index.html`
 
-## [v2.20.5](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.5) — 2026-09-23
+## [v2.20.5](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.5) — 2026-09-23
 
 ### Fixed
 
 - `references/rendering.md` troubleshooting describes render-guides instead of Sphinx: it lists the warning strings the renderer actually emits, states that a render exits 0 after errors unless `--fail-on-log`, `--fail-on-error` or `--minimal-test` is set, and drops claims that do not reproduce (a three-space indent blanking the page, a missing `guides.xml` failing the render, absolute image paths failing, a missing `:alt:` warning)
 - A project without `guides.xml` still renders and exits 0, but has no interlink inventories: a `:ref:` into another manual is dropped with a warning, and `--fail-on-log` then exits 1
 
-## [v2.20.4](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.4) — 2026-09-20
+## [v2.20.4](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.4) — 2026-09-20
 
 ### Fixed
 
@@ -129,7 +129,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - The reference set drops what has landed upstream and corrects what was wrong, so the skill no longer restates rules the TYPO3 documentation now owns
 - The inventory lookup is case-insensitive, and the permalink check is part of it
 
-## [v2.20.3](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.3) — 2026-09-18
+## [v2.20.3](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.3) — 2026-09-18
 
 ### Changed
 
@@ -141,7 +141,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - A measurement of whether that pointer earns its place, because a reference that only repeats a repository's own file is cost without benefit. Haiku 4.5 in headless `claude -p` sessions, against a clone with one uncommitted one-sentence edit, asked only for the commit message: what reaches the session is the `CLAUDE.md` holding `@AGENTS.md`, not the `AGENTS.md` itself. Delete that one-line import and leave `AGENTS.md` in place and `Releases:`, the TYPO3 prefix and every trailer drop to 0 of 6 — indistinguishable from deleting `AGENTS.md` too (0 of 4), pooling to 0 of 10 against 6 of 10 with the import. With the import alone, `Releases:` appeared in 6 of 10 runs, the `main, 14.3` default in 4 of 10 and the prescribed trailer order in 4 of 10; with the two bullets above also in context, `Releases: main, 14.3` and the full order in 6 of 6. A `CLAUDE.md` symlinked to `AGENTS.md` works but is no better, and a Windows clone without `core.symlinks` turns it into a text file whose content is the string `AGENTS.md`
 
-## [v2.20.2](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.2) — 2026-09-17
+## [v2.20.2](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.2) — 2026-09-17
 
 ### Fixed
 
@@ -149,7 +149,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Step 0 of the guides.xml workflow is a command that writes the file rather than a block to retype. Where the skill was loaded, the agent read the skeleton and then typed it from memory in namespace `guides.phpdoc.org` instead of `www.phpdoc.org/guides` — a file in the wrong namespace is well-formed XML that renders nothing
 - The namespace check matches as a fixed string. `grep -c` reads the periods in the URI as wildcards, so a near-miss such as `https://www.phpdocXorg/guides` printed 1 and the check called an invalid namespace valid — on exactly the part that comes out wrong
 
-## [v2.20.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.1) — 2026-09-16
+## [v2.20.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.1) — 2026-09-16
 
 ### Fixed
 
@@ -160,25 +160,25 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - The `generate-guides-xml` eval now asserts the namespace of the root element and whether `<project>` carries its data in attributes — the two properties that decided 14 of 19 measured trials. It previously asserted the theme attribute, the extension class, the GitHub attributes and the inventory URLs, so a file failing both of those properties would have passed it
 
-## [v2.20.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.0) — 2026-09-12
+## [v2.20.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.20.0) — 2026-09-12
 
 ### Added
 
 - `references/render-guides-development.md` — changing the renderer itself: how directive options arrive (an option written without a value is the boolean `true`, and a value on the following line is appended to its stringified form), why the value must be read untrimmed, the theme's widened interlink parser, what the integration suite actually compares, and that the committed `theme.css` is not rebuilt by any CI job
 
-## [v2.19.4](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.19.4) — 2026-09-11
+## [v2.19.4](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.19.4) — 2026-09-11
 
 ### Added
 
 - README: the `/plugin install` step missing from the marketplace section, a "Without a marketplace" section covering the skills-directory route, and a note that `npx skills` installs `SKILL.md` skills only — not the hooks this repo also ships
 
-## [v2.19.3](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.19.3) — 2026-09-05
+## [v2.19.3](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.19.3) — 2026-09-05
 
 ### Changed
 
 - intercept-deployment: a first-push 500 may already have notified volunteers
 
-## [v2.19.2](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.19.2) — 2026-09-03
+## [v2.19.2](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.19.2) — 2026-09-03
 
 ### Changed
 
@@ -189,12 +189,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Checkpoints no longer execute repository code to count backend modules
 - Checks that could never pass repaired
 
-## [v2.19.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.19.1) — 2026-08-26
+## [v2.19.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.19.1) — 2026-08-26
 
 ### Fixed
 - Comments in `check-guides-xml-schema.sh`, `validate_docs.sh` and checkpoint `TD-05` named the benchmark case and repository the measurement came from. A skill that is itself under evaluation must not carry the evaluation's identifiers; the benchmark's contamination check flagged it (typo3-docs)
 
-## [v2.19.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.19.0) — 2026-08-22
+## [v2.19.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.19.0) — 2026-08-22
 
 ### Fixed
 - `scripts/validate_docs.sh` tested only that `Documentation/guides.xml` exists and printed "guides.xml found (modern PHP-based rendering)" for a file in an invented schema — it never opened it. It now parses the file and exits non-zero unless the root element is in `https://www.phpdoc.org/guides` and `<project>` carries non-empty `title` and `release` **attributes** (typo3-docs)
@@ -203,7 +203,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 ### Added
 - `scripts/check-guides-xml-schema.sh`, the parse-and-assert check both of the above use, runnable on its own (typo3-docs)
 
-## [v2.18.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.18.0) — 2026-08-22
+## [v2.18.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.18.0) — 2026-08-22
 
 ### Added
 - `assets/guides.xml.dist`, the canonical `guides.xml` to copy when an extension has none, and a step 0 in the Core Workflow that says to copy it rather than write one from memory (typo3-docs)
@@ -212,7 +212,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - `references/guides-xml.md` was listed as "build config, interlinks", which hid that it also carries the `guides.xml` skeleton — an agent creating documentation from nothing had no reason to open it (typo3-docs)
 - `compatibility` claimed the skill needs "a TYPO3 extension with Documentation/ directory", which excluded the case the skill is most needed for (typo3-docs)
 
-## [v2.17.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.17.0) — 2026-08-17
+## [v2.17.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.17.0) — 2026-08-17
 
 ### Added
 - Checkpoint TD-51 flags `literalinclude` line-selection options (`:lines:`, `:start-after:`, `:end-before:`, `:start-at:`, `:end-at:`) — the TYPO3 renderer does not implement them, renders the whole file and ignores the option silently (typo3-docs)
@@ -225,7 +225,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Replace the dead InterlinkInventories URL with its permalink form; the manual lives under `other/t3docs/`, not `other/typo3/render-guides/` (typo3-docs)
 - Correct the todo rationale: the renderer silently drops todo content, so author notes must use plain comments (typo3-docs)
 
-## [v2.16.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.16.0) — 2026-08-14
+## [v2.16.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.16.0) — 2026-08-14
 
 ### Added
 - Upstream TYPO3-Documentation contribution guide as a reference (typo3-docs)
@@ -239,111 +239,111 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Correct four verified factual defects in the references (typo3-docs)
 - guides.xml: remove the invented `theme=typo3docs` mandate (typo3-docs)
 
-## [v2.15.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.15.1) — 2026-08-12
+## [v2.15.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.15.1) — 2026-08-12
 
 ### Added
 - Commit diagrams as SVG, and where render-guides puts them (typo3-docs)
 
-## [v2.15.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.15.0) — 2026-08-08
+## [v2.15.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.15.0) — 2026-08-08
 
 ### Added
 - Add Agent Plugins 1.0.0 portable manifest (manifest)
 
-## [v2.14.4](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.14.4) — 2026-08-06
+## [v2.14.4](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.14.4) — 2026-08-06
 
 ### Added
 
 - Rendering: symlinks under `Documentation/` break the renderer — use permalinks
-  for outbound links ([#65](https://github.com/netresearch/typo3-docs-skill/pull/65))
+  for outbound links ([#65](https://github.com/lufox-digital/typo3-docs-skill/pull/65))
 - Theme-screenshot verification and interlink facts
-  ([#66](https://github.com/netresearch/typo3-docs-skill/pull/66))
+  ([#66](https://github.com/lufox-digital/typo3-docs-skill/pull/66))
 
-## [v2.14.3](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.14.3) — 2026-08-03
+## [v2.14.3](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.14.3) — 2026-08-03
 
 ### Added
 
 - Rendering: `--output` is resolved inside the container, so a host path that is
   not mounted discards the render while printing success
-  ([#60](https://github.com/netresearch/typo3-docs-skill/pull/60))
+  ([#60](https://github.com/lufox-digital/typo3-docs-skill/pull/60))
 - Secret and workflow scanning in `security.yml`
-  ([#61](https://github.com/netresearch/typo3-docs-skill/pull/61))
+  ([#61](https://github.com/lufox-digital/typo3-docs-skill/pull/61))
 
 ### Changed
 
 - Adopted the shared skill template
-  ([#62](https://github.com/netresearch/typo3-docs-skill/pull/62))
+  ([#62](https://github.com/lufox-digital/typo3-docs-skill/pull/62))
 - Dropped the local zizmor policy copy — the reusable workflow supplies it
-  ([#63](https://github.com/netresearch/typo3-docs-skill/pull/63))
+  ([#63](https://github.com/lufox-digital/typo3-docs-skill/pull/63))
 
 ### Fixed
 
 - ruff 0.16.0 compatibility
-  ([#59](https://github.com/netresearch/typo3-docs-skill/pull/59))
+  ([#59](https://github.com/lufox-digital/typo3-docs-skill/pull/59))
 
-## [v2.14.2](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.14.2) — 2026-07-13
+## [v2.14.2](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.14.2) — 2026-07-13
 
 ### Changed
 
 - `rst-syntax`: cut generic RST/Sphinx tutorial content
-  ([#57](https://github.com/netresearch/typo3-docs-skill/pull/57))
+  ([#57](https://github.com/lufox-digital/typo3-docs-skill/pull/57))
 
-## [v2.14.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.14.1) — 2026-07-06
+## [v2.14.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.14.1) — 2026-07-06
 
 ### Added
 
 - The version-tag webhook's HTTP 500 from docs-hook.typo3.org diagnosed and
-  documented ([#54](https://github.com/netresearch/typo3-docs-skill/pull/54))
+  documented ([#54](https://github.com/lufox-digital/typo3-docs-skill/pull/54))
 - Screenshots: `fullPage` clips backend-module content because it sits in an
-  iframe ([#55](https://github.com/netresearch/typo3-docs-skill/pull/55))
+  iframe ([#55](https://github.com/lufox-digital/typo3-docs-skill/pull/55))
 
-## [v2.14.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.14.0) — 2026-05-28
+## [v2.14.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.14.0) — 2026-05-28
 
 ### Added
 
 - `.pre-commit-config.yaml` mirroring the CI checks
-  ([#50](https://github.com/netresearch/typo3-docs-skill/pull/50))
+  ([#50](https://github.com/lufox-digital/typo3-docs-skill/pull/50))
 
 ### Changed
 
 - Screenshots require a capture viewport of 1440px or wider
-  ([#51](https://github.com/netresearch/typo3-docs-skill/pull/51))
+  ([#51](https://github.com/lufox-digital/typo3-docs-skill/pull/51))
 
-## [v2.13.2](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.13.2) — 2026-05-15
+## [v2.13.2](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.13.2) — 2026-05-15
 
 ### Added
 
 - ADR, coverage, scripts and extension-architecture references are cited from
   SKILL.md where they are referenced, so the documentation surface is linked
   from the entry point instead of being found by directory crawl
-  ([#48](https://github.com/netresearch/typo3-docs-skill/pull/48))
+  ([#48](https://github.com/lufox-digital/typo3-docs-skill/pull/48))
 - `id-token: write` and `attestations: write` on the release caller, so SLSA
   build provenance and cosign signatures can be emitted
-  ([#46](https://github.com/netresearch/typo3-docs-skill/pull/46))
+  ([#46](https://github.com/lufox-digital/typo3-docs-skill/pull/46))
 
 ### Changed
 
 - SKILL.md trimmed to the 500-word cap the skill-repo validator enforces
-  ([2133b7d](https://github.com/netresearch/typo3-docs-skill/commit/2133b7d))
+  ([2133b7d](https://github.com/lufox-digital/typo3-docs-skill/commit/2133b7d))
 - Release caller simplified to the signed-tag-only model: the deprecated
   `with: bump:` block and the `workflow_dispatch.bump` input are gone, and a
   release happens by pushing a locally signed tag
-  ([#47](https://github.com/netresearch/typo3-docs-skill/pull/47))
+  ([#47](https://github.com/lufox-digital/typo3-docs-skill/pull/47))
 
 ### Fixed
 
 - yamllint: trailing newline on the release workflow file
-  ([97f7b10](https://github.com/netresearch/typo3-docs-skill/commit/97f7b10))
+  ([97f7b10](https://github.com/lufox-digital/typo3-docs-skill/commit/97f7b10))
 
-## [v2.13.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.13.1) — 2026-04-25
+## [v2.13.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.13.1) — 2026-04-25
 
 ### Fixed
 
 - Forward the bump input to the reusable release workflow
-  ([#43](https://github.com/netresearch/typo3-docs-skill/pull/43))
+  ([#43](https://github.com/lufox-digital/typo3-docs-skill/pull/43))
 - TD-07: multiline `guides.xml` and the interlink slash form
-  ([#44](https://github.com/netresearch/typo3-docs-skill/pull/44))
+  ([#44](https://github.com/lufox-digital/typo3-docs-skill/pull/44))
 
-## [v2.13.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.13.0) — 2026-04-22
+## [v2.13.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.13.0) — 2026-04-22
 
 ### Added
 
@@ -367,19 +367,19 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Trailing blank line removed from `harness-verify.yml` to satisfy the reusable
   workflow's YAML check
 
-## [v2.12.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.12.0) — 2026-04-01
+## [v2.12.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.12.0) — 2026-04-01
 
 ### Added
 
 - Eval suite expanded to 20 cases
-  ([#36](https://github.com/netresearch/typo3-docs-skill/pull/36))
+  ([#36](https://github.com/lufox-digital/typo3-docs-skill/pull/36))
 
 ### Changed
 
 - Skill text improved from the A/B findings those evals produced
-  ([#36](https://github.com/netresearch/typo3-docs-skill/pull/36))
+  ([#36](https://github.com/lufox-digital/typo3-docs-skill/pull/36))
 
-## [v2.11.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.11.0) — 2026-03-29
+## [v2.11.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.11.0) — 2026-03-29
 
 ### Added
 
@@ -402,26 +402,26 @@ This project follows [Semantic Versioning](https://semver.org/).
 - `.serena/` removed from version control — it holds local project
   configuration
 
-## [v2.10.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.10.0) — 2026-03-28
+## [v2.10.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.10.0) — 2026-03-28
 
 ### Added
 
 - Documentation accuracy and completeness checkpoints
-  ([#30](https://github.com/netresearch/typo3-docs-skill/pull/30))
+  ([#30](https://github.com/lufox-digital/typo3-docs-skill/pull/30))
 
 ### Fixed
 
 - ASCII accepted as valid UTF-8, and heading-hierarchy detection improved
-  ([#31](https://github.com/netresearch/typo3-docs-skill/pull/31))
+  ([#31](https://github.com/lufox-digital/typo3-docs-skill/pull/31))
 
-## [v2.9.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.9.1) — 2026-03-21
+## [v2.9.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.9.1) — 2026-03-21
 
 ### Fixed
 
 - GitHub Actions hardened against supply-chain attacks
-  ([#27](https://github.com/netresearch/typo3-docs-skill/pull/27))
+  ([#27](https://github.com/lufox-digital/typo3-docs-skill/pull/27))
 
-## [v2.9.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.9.0) — 2026-03-17
+## [v2.9.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.9.0) — 2026-03-17
 
 ### Added
 
@@ -440,26 +440,26 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - Broken reference link (`guides-xml-reference.md` → `guides-xml.md`)
 
-## [v2.8.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.8.0) — 2026-03-15
+## [v2.8.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.8.0) — 2026-03-15
 
 ### Fixed
 
 - TD-07 accepts the modern phpdoc/guides extension-key formats
-  ([#26](https://github.com/netresearch/typo3-docs-skill/pull/26))
+  ([#26](https://github.com/lufox-digital/typo3-docs-skill/pull/26))
 
-## [v2.7.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.7.0) — 2026-03-14
+## [v2.7.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.7.0) — 2026-03-14
 
 ### Added
 
 - Renovate configuration
-  ([#23](https://github.com/netresearch/typo3-docs-skill/pull/23))
+  ([#23](https://github.com/lufox-digital/typo3-docs-skill/pull/23))
 
 ### Fixed
 
 - DDEV addon name and install command in the documentation
-  ([#25](https://github.com/netresearch/typo3-docs-skill/pull/25))
+  ([#25](https://github.com/lufox-digital/typo3-docs-skill/pull/25))
 
-## [v2.6.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.6.0) — 2026-02-28
+## [v2.6.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.6.0) — 2026-02-28
 
 ### Added
 
@@ -478,20 +478,20 @@ This project follows [Semantic Versioning](https://semver.org/).
   directly into `python3 -c`; extracted to separate Python script with
   `sys.argv[1]` for secure filename passing.
 
-## [v2.5.4](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.5.4) — 2026-02-25
+## [v2.5.4](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.5.4) — 2026-02-25
 
 ### Changed
 
 - Replace generic emails with GitHub references
 - Add skill validation CI job via centralized workflow
 
-## [v2.5.3](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.5.3) — 2026-02-25
+## [v2.5.3](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.5.3) — 2026-02-25
 
 ### Changed
 
 - Add version validation pre-push hook and `.envrc`
 
-## [v2.5.2](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.5.2) — 2026-02-24
+## [v2.5.2](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.5.2) — 2026-02-24
 
 ### Fixed
 
@@ -501,25 +501,25 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - Add lint CI (ShellCheck, Markdown, YAML)
 
-## [v2.5.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.5.1) — 2026-02-24
+## [v2.5.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.5.1) — 2026-02-24
 
 ### Changed
 
 - Standardize release workflow via centralized CI from skill-repo-skill
 
-## [v2.5.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.5.0) — 2026-02-23
+## [v2.5.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.5.0) — 2026-02-23
 
 ### Changed
 
 - Improve skill based on Claude Code insights analysis
 
-## [v2.4.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.4.0) — 2026-02-22
+## [v2.4.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.4.0) — 2026-02-22
 
 ### Added
 
 - Expand troubleshooting section with common content issues
 
-## [v2.3.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.3.0) — 2026-02-21
+## [v2.3.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.3.0) — 2026-02-21
 
 ### Added
 
@@ -527,13 +527,13 @@ This project follows [Semantic Versioning](https://semver.org/).
   inline, lens modes)
 - Enforce screenshot creation in validation
 
-## [v2.2.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.2.1) — 2026-02-20
+## [v2.2.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.2.1) — 2026-02-20
 
 ### Fixed
 
 - Update checkpoint patterns for extension assessment
 
-## [v2.2.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.2.0) — 2026-02-19
+## [v2.2.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.2.0) — 2026-02-19
 
 ### Added
 
@@ -541,14 +541,14 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Mechanical verification of documentation structure
 - LLM-based review for RST quality and completeness
 
-## [v2.1.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.1.1) — 2026-02-18
+## [v2.1.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.1.1) — 2026-02-18
 
 ### Fixed
 
 - Remove duplicate hooks declaration (Claude Code auto-loads
   `hooks/hooks.json`)
 
-## [v2.1.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.1.0) — 2026-02-17
+## [v2.1.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.1.0) — 2026-02-17
 
 ### Added
 
@@ -557,19 +557,19 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Detects common Markdown-to-RST conversion issues
 - Quick reference for TYPO3 RST syntax in warnings
 
-## [v2.0.2](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.0.2) — 2026-02-16
+## [v2.0.2](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.0.2) — 2026-02-16
 
 ### Fixed
 
 - Correct `plugin.json` version to match tag
 
-## [v2.0.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.0.1) — 2026-02-16
+## [v2.0.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.0.1) — 2026-02-16
 
 ### Fixed
 
 - Update `plugin.json` version to match v2.0.0 release
 
-## [v2.0.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.0.0) — 2026-02-15
+## [v2.0.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v2.0.0) — 2026-02-15
 
 ### Breaking
 
@@ -583,32 +583,32 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Fixed non-existent `watch_docs.sh` script reference
 - Updated internal path references in `add-agents-md.sh` and `README.md`
 
-## [v1.9.3](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.9.3) — 2026-02-14
+## [v1.9.3](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.9.3) — 2026-02-14
 
 ### Changed
 
 - Reduced SKILL.md size from 12,990 to 3,505 bytes (73% reduction)
 
-## [v1.9.2](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.9.2) — 2026-02-13
+## [v1.9.2](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.9.2) — 2026-02-13
 
 ### Fixed
 
 - Fix skills path format for Claude Code compatibility
 
-## [v1.9.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.9.1) — 2026-02-12
+## [v1.9.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.9.1) — 2026-02-12
 
 ### Changed
 
 - Restructured skill for Claude Code compatibility (`skills/typo3-docs/`
   subdirectory)
 
-## [v1.9.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.9.0) — 2026-02-11
+## [v1.9.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.9.0) — 2026-02-11
 
 ### Added
 
 - Claude Code plugin structure (`plugin.json`, `.claude-plugin/`)
 
-## [v1.8.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.8.0) — 2026-02-10
+## [v1.8.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.8.0) — 2026-02-10
 
 ### Changed
 
@@ -617,7 +617,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Text markers (`:start-after:`, `:end-before:`) documentation
 - Updated decision guide and pre-commit checklist
 
-## [v1.7.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.7.0) — 2026-02-09
+## [v1.7.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.7.0) — 2026-02-09
 
 ### Added
 
@@ -628,20 +628,20 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Init command workflow, live-view watch mode, screenshot guide
 - Architecture Decision Records (ADR) documentation
 
-## [v1.6.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.6.1) — 2026-02-08
+## [v1.6.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.6.1) — 2026-02-08
 
 ### Fixed
 
 - Concise `composer.json` description, update email to `info@netresearch.de`
 
-## [v1.6.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.6.0) — 2026-02-07
+## [v1.6.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.6.0) — 2026-02-07
 
 ### Added
 
 - Warning about committing `Documentation-GENERATED-temp`
 - Standardized installation, `composer.json`, release workflow
 
-## [v1.5.3](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.5.3) — 2026-02-06
+## [v1.5.3](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.5.3) — 2026-02-06
 
 ### Changed
 
@@ -650,14 +650,14 @@ This project follows [Semantic Versioning](https://semver.org/).
 - GitHub CLI automation examples for webhook setup
 - Fix `validate_docs.sh` to accept either `guides.xml` or `Settings.cfg`
 
-## [v1.5.2](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.5.2) — 2026-02-05
+## [v1.5.2](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.5.2) — 2026-02-05
 
 ### Fixed
 
 - `schemaLocation` path — use `../vendor/` (relative from `Documentation/`)
 - Clarified format as `namespace-URI schema-path` pair
 
-## [v1.5.1](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.5.1) — 2026-02-04
+## [v1.5.1](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.5.1) — 2026-02-04
 
 ### Fixed
 
@@ -666,7 +666,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - `schemaLocation` URL — docs.typo3.org schema URL returns 404, use vendor
   path instead
 
-## [v1.5.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.5.0) — 2026-02-03
+## [v1.5.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.5.0) — 2026-02-03
 
 ### Added
 
@@ -674,16 +674,16 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Extension attributes reference, common inventory URLs
 - Warning about deprecated `<theme>` element
 
-## [v1.4.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.4.0)
+## [v1.4.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.4.0)
 
 ### Changed
 
 - TYPO3 extension documentation skill for Claude Code
 
-## [v1.2.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.2.0)
+## [v1.2.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.2.0)
 
 - Release v1.2.0
 
-## [v1.0.0](https://github.com/netresearch/typo3-docs-skill/releases/tag/v1.0.0)
+## [v1.0.0](https://github.com/lufox-digital/typo3-docs-skill/releases/tag/v1.0.0)
 
 - Initial release
