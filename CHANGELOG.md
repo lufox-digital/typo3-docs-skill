@@ -9,6 +9,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [v2.20.17](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.17) — 2026-12-28
+
+### Added
+
+- The screenshots reference says how to replace a picture: search the repository for its file name, and change the script that draws it, the list of pictures and the alternative text in the same commit.
+
 ## [v2.20.16](https://github.com/netresearch/typo3-docs-skill/releases/tag/v2.20.16) — 2026-12-26
 
 ### Added
